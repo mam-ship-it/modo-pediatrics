@@ -620,7 +620,7 @@ async function go(){if(busy||!$('#mgs'))return;const v=i=>($('#'+i)||{value:''})
  const b=$('#mgs');busy=1;b.disabled=true;b.textContent='جارٍ التحقق…';let r=await call('login',{name,code});
  const rn=ls('modop_rname');if(!r.ok&&r.err==='name'&&rn&&rn!==name)r=await call('login',{name:rn,code});
  busy=0;b.disabled=false;b.textContent='دخول ▶';
- if(!r.ok)return msg(E[r.err]||E.server,1);A={code,tok:r.token,name:r.name,tier:r.tier||'platform'};window.__modoFreshLogin=1;ls('modop_auth',JSON.stringify(A));ls('modop_reg','1');ls('modop_ok',Date.now());
+ if(!r.ok)return msg(E[r.err]||E.server,1);A={code,tok:r.token,name:r.name,tier:r.tier||'platform'};window.__modoFreshLogin=1;ls('modop_auth',JSON.stringify(A));ls('modop_reg','1');ls('modop_guest',null);ls('modop_ok',Date.now());
  $('#mgb').innerHTML=`<div class="mgw"><div style="font-size:3rem">👋</div><b>أهلاً ${r.name.split(' ')[0]}</b><p class="mgn">جاهز نبدأ مذاكرة تمريض الأطفال</p></div>`;setTimeout(unlock,350)}
 let authed=false,checkP=null,pend=null,lockMsg='';
 let gT=null;
@@ -2568,7 +2568,7 @@ h1#ttl small{-webkit-text-fill-color:var(--mute);animation:ttin .7s both}
 if(location.hash==="#login-preview"){S.remove();document.documentElement.classList.remove("sp-on");return}
 document.body.style.overflow="hidden";
 const end=()=>{document.documentElement.classList.remove("sp-on");S.classList.add("out");document.body.style.overflow="";setTimeout(()=>S.remove(),700)};
-q("#ssb").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("r")};q("#shv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("l")};q("#sgv").onclick=()=>{if(document.getElementById("sgvSoon"))return;const o=document.createElement("div");o.id="sgvSoon";o.setAttribute("dir","rtl");o.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,40,.78);backdrop-filter:blur(6px);font-family:inherit";o.innerHTML='<div style="max-width:380px;width:100%;background:#fff;border-radius:22px;padding:30px 22px;text-align:center;box-shadow:0 20px 60px #0006"><div style="font-size:3.2rem">⏳</div><h2 style="margin:10px 0 6px;color:#1b2f55;font-size:1.5rem">ستظهر قريبا</h2><p style="margin:0 0 18px;color:#35507a;font-size:1.15rem;font-weight:700">انتظروووونا 💙</p><button id="sgvBack" style="border:0;border-radius:14px;padding:12px 30px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;background:linear-gradient(90deg,#2f8cf0,#4fd1b0);color:#fff">رجوع</button></div>';document.body.appendChild(o);o.querySelector("#sgvBack").onclick=()=>o.remove()};
+q("#ssb").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("r")};q("#shv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("l")};q("#sgv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("g")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("spl")&&!S.classList.contains("out")){end();if(window.MODOGATE&&!MODOGATE.authed())MODOGATE.open()}})})();
 </script>
 <script>
@@ -3156,6 +3156,75 @@ function finishRec(){
  if(!blob.size){toast('التسجيل طلع فاضي — حاول تاني');return}
  saveDlg(blob,dur,th,parts)}
 function modal(html){var o=document.createElement('div');o.className='wb-modal';o.innerHTML='<div class="wb-m">'+html+'</div>';document.body.appendChild(o);o.close=function(){var v=q('video',o);if(v){try{v.pause()}catch(e){}if(v.dataset.u)URL.revokeObjectURL(v.dataset.u)}o.remove()};return o}
+/* إصلاح ملفات WebM الجاية من MediaRecorder: بيضيف المدة (Duration) وفهرس التقديم (Cues) عشان الماوس يقدر يقدّم/يرجّع */
+function webmFix(buf){
+ var u8=new Uint8Array(buf),N=u8.length;
+ var TOP={0x114D9B74:1,0x1549A966:1,0x1654AE6B:1,0x1C53BB6B:1,0x1F43B675:1,0x1254C367:1,0x1043A770:1,0x1941A469:1,0xEC:1};
+ function rid(p){var b=u8[p];if(!b)return null;var l=b>=128?1:b>=64?2:b>=32?3:b>=16?4:0;if(!l||p+l>N)return null;var v=0;for(var i=0;i<l;i++)v=v*256+u8[p+i];return{id:v,len:l}}
+ function rsz(p){var b=u8[p];if(!b)return null;var l=1,m=128;while(l<=8&&!(b&m)){l++;m>>=1}if(l>8||p+l>N)return null;var v=b&(m-1),all=v===m-1;for(var i=1;i<l;i++){v=v*256+u8[p+i];if(u8[p+i]!==255)all=false}return{size:v,len:l,unk:all}}
+ function un(p,n){var v=0;for(var i=0;i<n;i++)v=v*256+u8[p+i];return v}
+ function sn(p,n){var v=un(p,n);return v>=Math.pow(2,8*n-1)?v-Math.pow(2,8*n):v}
+ function el(p,end){var a=rid(p);if(!a)return null;var s=rsz(p+a.len);if(!s)return null;var ds=p+a.len+s.len,de=s.unk?end:ds+s.size;return{id:a.id,hs:p,ds:ds,de:Math.min(de,end),unk:s.unk,trunc:de>end}}
+ function kids(a,b){var r=[],p=a;while(p<b){var e=el(p,b);if(!e)break;if(e.trunc&&!e.unk)break;r.push(e);p=e.de}return r}
+ /* EBML header + Segment */
+ var eh=el(0,N);if(!eh||eh.id!==0x1A45DFA3)throw new Error('not ebml');
+ var sg=el(eh.de,N);if(!sg||sg.id!==0x18538067)throw new Error('no segment');
+ var info=null,tracks=null,other=[],clusters=[],p=sg.ds;
+ while(p<sg.de){var e=el(p,sg.de);if(!e)break;
+  if(e.id===0x1F43B675){ /* cluster (ممكن حجمه مجهول) */
+   var q=e.ds,end=e.unk?sg.de:e.de,ch=[];
+   while(q<end){var c=el(q,end);if(!c)break;if(e.unk&&TOP[c.id]&&c.id!==0xEC)break;if(c.trunc)break;ch.push(c);q=c.de}
+   clusters.push({ch:ch});p=e.unk?q:e.de;continue}
+  if(e.trunc&&!e.unk)break;
+  if(e.id===0x1549A966)info=e;else if(e.id===0x1654AE6B)tracks=e;else if(e.id!==0x114D9B74&&e.id!==0xEC&&e.id!==0x1C53BB6B)other.push(e);
+  p=e.de}
+ if(!info||!tracks||!clusters.length)throw new Error('incomplete');
+ /* رقم مسار الفيديو */
+ var vt=0,ft=0;kids(tracks.ds,tracks.de).forEach(function(t){if(t.id!==0xAE)return;var num=0,ty=0;kids(t.ds,t.de).forEach(function(x){if(x.id===0xD7)num=un(x.ds,x.de-x.ds);if(x.id===0x83)ty=un(x.ds,x.de-x.ds)});if(!ft)ft=num;if(ty===1&&!vt)vt=num});
+ vt=vt||ft||1;
+ /* TimecodeScale + مدة */
+ var ts=1000000;kids(info.ds,info.de).forEach(function(x){if(x.id===0x2AD7B1)ts=un(x.ds,x.de-x.ds)});
+ var cues=[],maxT=0,lastV=0,prevV=0;
+ clusters.forEach(function(c){c.tc=0;c.first=null;
+  c.ch.forEach(function(x){if(x.id===0xE7)c.tc=un(x.ds,x.de-x.ds)});
+  var seenV=false;c.ch.forEach(function(x){if(x.id!==0xA3&&x.id!==0xA0)return;
+   var bs=x.ds,tn=rsz(bs);if(!tn)return;var track=tn.size,rel=sn(bs+tn.len,2),fl=u8[bs+tn.len+2],t=c.tc+rel;
+   if(x.id===0xA0){/* BlockGroup */kids(x.ds,x.de).forEach(function(y){if(y.id===0xA1){var z=rsz(y.ds);if(z){track=z.size;rel=sn(y.ds+z.len,2);t=c.tc+rel;fl=0x80}}})}
+   if(t>maxT)maxT=t;if(track===vt){prevV=lastV;lastV=t;if(!seenV){seenV=true;if(fl&0x80)c.first=t}}})});
+ var fd=lastV-prevV;if(!(fd>0&&fd<500))fd=33;var durTicks=(maxT+fd)*1000000/ts;
+ /* نبني الملف */
+ function vint(n,len){var a=new Uint8Array(len),v=n;for(var i=len-1;i>=0;i--){a[i]=v%256;v=Math.floor(v/256)}a[0]|=1<<(8-len);return a}
+ function uintB(n,len){var a=new Uint8Array(len),v=n;for(var i=len-1;i>=0;i--){a[i]=v%256;v=Math.floor(v/256)}return a}
+ function idB(id){var l=id>0xFFFFFF?4:id>0xFFFF?3:id>0xFF?2:1;return uintB(id,l)}
+ function cat(a){var n=0;a.forEach(function(x){n+=x.length});var r=new Uint8Array(n),o=0;a.forEach(function(x){r.set(x,o);o+=x.length});return r}
+ function mk(id,body,szLen){body=cat(body);return cat([idB(id),vint(body.length,szLen||(body.length<127?1:body.length<16383?2:body.length<2097151?3:4)),body])}
+ function elU(id,n,len){return mk(id,[uintB(n,len)])}
+ /* Info جديد: نشيل Duration القديم ونضيف الجديد */
+ var ib=[];kids(info.ds,info.de).forEach(function(x){if(x.id!==0x4489)ib.push(u8.subarray(x.hs,x.de))});
+ var dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,durTicks);ib.push(mk(0x4489,[new Uint8Array(dv.buffer)]));
+ var INFO=mk(0x1549A966,ib,4),TRK=u8.subarray(tracks.hs,tracks.de);
+ var OTH=other.map(function(x){return u8.subarray(x.hs,x.de)});
+ /* مجموعات الكلاستر */
+ var CL=clusters.map(function(c){var body=[],len=0;c.ch.forEach(function(x){if(x.id===0xA7||x.id===0xAB||x.id===0xEC)return;var s=u8.subarray(x.hs,x.de);body.push(s);len+=s.length});
+  var hd=cat([idB(0x1F43B675),vint(len,8)]);return{hd:hd,body:body,size:hd.length+len,c:c}});
+ var cuePts=CL.filter(function(x){return x.c.first!==null}),tl=vt<256?1:2;
+ var cpSize=cuePts.length?mk(0xBB,[elU(0xB3,0,4),mk(0xB7,[elU(0xF7,vt,tl),elU(0xF1,0,4)])]).length:0;
+ var cuesLen=cuePts.length?(4+8+cpSize*cuePts.length):0;
+ var shLen=cuePts.length?mk(0x114D9B74,[mk(0x4DBB,[mk(0x53AB,[idB(0x1C53BB6B)]),elU(0x53AC,0,4)])]).length:0;
+ var pre=shLen+INFO.length+TRK.length;OTH.forEach(function(x){pre+=x.length});
+ var cuesPos=pre,pos=pre+cuesLen,k;
+ for(k=0;k<CL.length;k++){CL[k].pos=pos;pos+=CL[k].size}
+ var segLen=pos;
+ var out=[u8.subarray(eh.hs,eh.de),cat([idB(0x18538067),vint(segLen,8)])];
+ if(cuePts.length)out.push(mk(0x114D9B74,[mk(0x4DBB,[mk(0x53AB,[idB(0x1C53BB6B)]),elU(0x53AC,cuesPos,4)])]));
+ out.push(INFO,TRK);OTH.forEach(function(x){out.push(x)});
+ if(cuePts.length){var cp=cuePts.map(function(x){return mk(0xBB,[elU(0xB3,Math.round(x.c.first),4),mk(0xB7,[elU(0xF7,vt,tl),elU(0xF1,x.pos,4)])])});
+  var cb=cat(cp);out.push(cat([idB(0x1C53BB6B),vint(cb.length,8),cb]))}
+ CL.forEach(function(x){out.push(x.hd);x.body.forEach(function(b){out.push(b)})});
+ return{parts:out,durMs:durTicks*ts/1e6,cues:cuePts.length}}
+
+
+function wbFixBlob(b){if(!b||!/webm/i.test(b.type||''))return Promise.resolve(b);return b.arrayBuffer().then(function(buf){var r=webmFix(buf);return new Blob(r.parts,{type:b.type})}).catch(function(){return b})}
 function vidFix(v){v.addEventListener('loadedmetadata',function(){if(v.duration===Infinity||isNaN(v.duration)){v.currentTime=1e101;v.addEventListener('timeupdate',function f(){v.removeEventListener('timeupdate',f);v.currentTime=0})}})}
 function ext(t){return/mp4/.test(t||'')?'mp4':'webm'}
 function saveDlg(blob,dur,th,parts){parts=parts||[{blob:blob,dur:dur}];var tsz=parts.reduce(function(a,p){return a+p.blob.size},0);
@@ -3198,7 +3267,8 @@ function clAsk(){return new Promise(function(res){var o=document.createElement('
  i.onkeydown=function(e){if(e.key==='Enter')go();else if(e.key==='Escape')done(false)}})}
 function clAdmin(force){var ap='';try{ap=sessionStorage.getItem('modop_lp')||''}catch(e){}
  if(ap&&!force)return Promise.resolve(true);return clAsk()}
-function clPut(url,blob,onp){return new Promise(function(res,rej){var x=new XMLHttpRequest(),fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
+function clPut(url,blob,onp){return wbFixBlob(blob).then(function(fb){return clPut0(url,fb,onp)})}
+function clPut0(url,blob,onp){return new Promise(function(res,rej){var x=new XMLHttpRequest(),fd=new FormData();fd.append('cacheControl','3600');fd.append('',blob);
  x.open('PUT',url);x.setRequestHeader('x-upsert','false');
  x.upload.onprogress=function(e){if(e.lengthComputable&&onp)onp(e.loaded)};
  x.onload=function(){x.status>=200&&x.status<300?res():rej(new Error('put '+x.status+' '+x.responseText))};x.onerror=function(){rej(new Error('net'))};x.send(fd)})}
@@ -3210,6 +3280,31 @@ function clUpload(parts,meta,onp){
   return clFn({a:'up',type:type,i:i,id:id}).then(function(r){if(!r.ok)throw new Error(r.err==='auth'?'auth':'up '+(r.msg||''));id=r.id;
    return clPut(r.url,parts[i].blob,function(l){if(onp)onp(Math.min(99,Math.round((done+l)/total*100)))}).then(function(){done+=parts[i].blob.size;out.push({path:r.path,dur:Math.round((parts[i].dur||0)/1000),size:parts[i].blob.size});return step(i+1)})})}
  return step(0)}
+
+/* ---- إصلاح التقديم لمحاضرة قديمة: بنرفع نسخة مصلّحة بمسار جديد ونتأكد منها، والملف الأصلي عمره ما بيتلمس ---- */
+function wbProbe(blob,expSec){return new Promise(function(res){var v=document.createElement('video'),u=URL.createObjectURL(blob),fin=false;function done(ok){if(fin)return;fin=true;clearTimeout(t);URL.revokeObjectURL(u);v.removeAttribute('src');v.load();res(ok)}
+ var t=setTimeout(function(){done(false)},30000);v.preload='metadata';v.muted=true;v.onerror=function(){done(false)};
+ v.onloadedmetadata=function(){var d=v.duration;done(isFinite(d)&&d>0&&(!expSec||Math.abs(d-expSec)<=Math.max(3,expSec*.05)))};v.src=u})}
+WB.fix=function(id){var btn=window.event&&window.event.currentTarget;if(WB._fx)return;clAdmin().then(function(ok){if(!ok)return;
+ if(!confirm('هعمل نسخة مصلّحة من الفيديو عشان التقديم يبقى سريع.\nالملف الأصلي مش هيتمس ولا يتمسح، ولو حصل أي خطأ المحاضرة هتفضل زي ما هي.\nنكمّل؟'))return;
+ WB._fx=1;var old=btn&&btn.textContent;function T(t){if(btn)btn.textContent=t}
+ clFn({a:'play',id:id,raw:true}).then(function(r){if(!r.ok)throw new Error('تعذّر فتح المحاضرة');
+  var fixed=0,skipped=0,failed=0;
+  function step(i){if(i>=r.parts.length)return;var p=r.parts[i];T('🛠 '+(i+1)+'/'+r.parts.length);
+   if(!p.url||p.fixed||/_\d+_f\d+\.webm/.test(p.url)){skipped++;return step(i+1)}
+   return fetch(p.url).then(function(x){if(!x.ok)throw new Error('download '+x.status);return x.blob()}).then(function(b){
+    if(!/\.webm/.test(p.url)){skipped++;return}
+    return b.arrayBuffer().then(function(buf){var f=webmFix(buf);if(!f.cues){skipped++;return}
+     var nb=new Blob(f.parts,{type:'video/webm'});
+     return wbProbe(nb,p.dur).then(function(good){if(!good){failed++;return}
+      return clFn({a:'fxup',id:id,i:i}).then(function(u){if(!u.ok)throw new Error('fxup '+(u.msg||u.err));
+       return clPut0(u.url,nb,function(l){T('☁️ '+Math.round(l/nb.size*100)+'%')}).then(function(){
+        return clFn({a:'fxdone',id:id,i:i,path:u.path,size:nb.size}).then(function(c){if(!c.ok)throw new Error('fxdone '+(c.msg||c.err));fixed++})})})})})
+   }).catch(function(e){failed++;console.warn('fix part',i,e)}).then(function(){return step(i+1)})}
+  return Promise.resolve(step(0)).then(function(){
+   toast(fixed?('اتصلّح '+fixed+' جزء ✅ والأصل محفوظ'):(failed?'معرفتش أصلّح — المحاضرة زي ما هي ✅':'المحاضرة مش محتاجة إصلاح'));
+   if(failed&&fixed)alert('اتصلّح '+fixed+' جزء، و'+failed+' جزء فشل وفضل زي ما هو.')})
+ }).catch(function(e){alert('تعذّر الإصلاح، المحاضرة زي ما هي. ('+((e&&e.message)||'')+')')}).then(function(){WB._fx=0;if(btn)btn.textContent=old;arcRender()})})};
 WB.dl=function(){};
 function clSay(r,ok){return r&&r.ok?ok:'تعذّرت العملية'}
 WB.ren=function(id,t){var n=prompt('اسم المحاضرة:',t||'');if(n&&n.trim())clFn({a:'meta',id:id,title:n.trim().slice(0,90)}).then(arcRender)};
@@ -3233,7 +3328,7 @@ WB.q=function(v){CL.flt=(v||'').trim().toLowerCase();drawArc()};
 /* ---- المشغّل: أجزاء متتابعة + استكمال + سرعة + علامة مائية + روابط قصيرة العمر بتتجدد تلقائيًا ---- */
 function arcCard(x){var pr=x.prog,pc=pr&&x.dur?Math.min(100,Math.round(pr.pos/x.dur*100)):0,ac='<button title="تشغيل" onclick="WB.play(\''+x.id+'\')">▶</button>';
  var bd=(pr&&pr.done?'<span class="wb-bdg">✓ تمت المشاهدة</span>':'')+(CL.admin&&x.hidden?'<span class="wb-bdg w">🙈 مخفية</span>':'')+(CL.admin&&x.scheduled?'<span class="wb-bdg w">🕒 تُنشر '+new Date(x.publish_at).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'numeric',minute:'numeric'})+'</span>':'');
- var ad=CL.admin?'<div class="ac2"><button title="تغيير الاسم" onclick="WB.ren(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">✏️</button><button title="'+(x.hidden?'إظهار':'إخفاء')+'" onclick="WB.hide(\''+x.id+'\','+(x.hidden?'false':'true')+')">'+(x.hidden?'👁':'🙈')+'</button><button title="جدولة النشر" onclick="WB.sch(\''+x.id+'\','+(x.publish_at?'\''+x.publish_at+'\'':'null')+')">🕒</button><button title="تثبيت في الأول" onclick="WB.pin(\''+x.id+'\')">📌</button><button title="لفوق" onclick="WB.mv(\''+x.id+'\',-1)">⬆</button><button title="لتحت" onclick="WB.mv(\''+x.id+'\',1)">⬇</button><button title="المشاهدات" onclick="WB.st(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">📊 '+((x.stats&&x.stats.viewers)||0)+'/'+((x.stats&&x.stats.views)||0)+'</button><button title="حذف" onclick="WB.del(\''+x.id+'\')">🗑</button><button title="تعديل الفيديو (قص / إضافة)" onclick="WB.edit(\''+x.id+'\')">✂️</button></div>':'';
+ var ad=CL.admin?'<div class="ac2"><button title="تغيير الاسم" onclick="WB.ren(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">✏️</button><button title="'+(x.hidden?'إظهار':'إخفاء')+'" onclick="WB.hide(\''+x.id+'\','+(x.hidden?'false':'true')+')">'+(x.hidden?'👁':'🙈')+'</button><button title="جدولة النشر" onclick="WB.sch(\''+x.id+'\','+(x.publish_at?'\''+x.publish_at+'\'':'null')+')">🕒</button><button title="تثبيت في الأول" onclick="WB.pin(\''+x.id+'\')">📌</button><button title="لفوق" onclick="WB.mv(\''+x.id+'\',-1)">⬆</button><button title="لتحت" onclick="WB.mv(\''+x.id+'\',1)">⬇</button><button title="المشاهدات" onclick="WB.st(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">📊 '+((x.stats&&x.stats.viewers)||0)+'/'+((x.stats&&x.stats.views)||0)+'</button><button title="حذف" onclick="WB.del(\''+x.id+'\')">🗑</button><button title="تعديل الفيديو (قص / إضافة)" onclick="WB.edit(\''+x.id+'\')">✂️</button><button title="إصلاح التقديم (بيعمل نسخة مصلّحة والأصل بيفضل محفوظ)" onclick="WB.fix(\''+x.id+'\')">🛠</button></div>':'';
  return'<div class="wb-card"><div class="th"'+(x.thumb?' style="background-image:url('+x.thumb+')"':'')+'><span class="du">'+fmt((x.dur||0)*1000)+'</span></div><div class="bd"><b>'+esc(x.title)+'</b><small>'+new Date(x.created_at).toLocaleString('ar-EG')+' · '+mb(x.size||0)+(x.nparts>1?' · '+x.nparts+' أجزاء':'')+'</small><div>'+bd+'</div>'+(pc&&!(pr&&pr.done)?'<div class="wb-pg"><i style="width:'+pc+'%"></i></div>':'')+'<div class="ac">'+ac+'</div>'+ad+'</div></div>'}
 function drawArc(){var g=q('#wbGrid');if(!g)return;var f=CL.flt,L=CL.list.filter(function(x){return!f||String(x.title).toLowerCase().indexOf(f)>=0});
  g.innerHTML=CL.list.length?(L.length?'<div class="wb-arc">'+L.map(arcCard).join('')+'</div>':'<p class="sub">مفيش محاضرة بالاسم ده.</p>'):'<p class="sub">لسه مفيش محاضرات في الأرشيف.</p>'}
@@ -3254,10 +3349,14 @@ function Eng(host,parts,clips){
  var E={rate:1,mute:false,P:parts,C:[],S:[],T:0,k:0,cur:0,want:false},V=[],raf=0,lt=0;
  function plan(cl){E.C=mergeC(cl);E.S=[];var t=0;E.C.forEach(function(c){E.S.push(t);t+=cDur(c,E.P)});E.T=t}
  function url(c){var p=E.P[c.p];return p&&p.url}
+ function probe(v,cb){var fin=false,tm;function end(){if(fin)return;fin=true;clearTimeout(tm);v.removeEventListener('timeupdate',on);v.removeEventListener('durationchange',on);try{v.currentTime=0}catch(e){}v._probe=0;cb()}
+  function on(){if(isFinite(v.duration)&&v.duration>0||v.currentTime>0)end()}
+  v._probe=1;try{v.pause()}catch(e){}v.addEventListener('timeupdate',on);v.addEventListener('durationchange',on);tm=setTimeout(end,20000);try{v.currentTime=1e101}catch(e){end()}}
  function setSrc(v,u,t,then){function go(){try{v.currentTime=t}catch(e){}if(then)then()}
-  if(v.dataset.u===u&&v.readyState>=1)return go();
+  function ready(){if(isFinite(v.duration)&&v.duration>0)return go();probe(v,go)}
+  if(v.dataset.u===u&&v.readyState>=1)return ready();
   if(v.dataset.u!==u){v.dataset.u=u;v.src=u}
-  v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);go()})}
+  v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);ready()})}
  function apply(v,c){if(!c)return;v.playbackRate=Math.min(16,Math.max(.0625,(c.s||1)*E.rate));v.muted=!!(c.m||E.mute)}
  function show(i){V.forEach(function(v,j){v.style.opacity=j===i?1:0;if(j!==i)v.pause()})}
  function arm(k){var c=E.C[k],w=V[1-E.cur];if(c&&url(c))setSrc(w,url(c),c.i)}
@@ -3268,15 +3367,15 @@ function Eng(host,parts,clips){
   if(w.dataset.u===u&&w.readyState>=2&&Math.abs(w.currentTime-c.i)<.6){E.cur=1-E.cur;E.k=k;apply(w,c);show(E.cur);if(E.want)w.play().catch(function(){});arm(k+1)}
   else E.load(k,0,E.want)}
  for(var n=0;n<2;n++){var v=document.createElement('video');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.className='wbe-v';v.style.opacity=n?0:1;
-  v.addEventListener('ended',function(e){if(e.target===V[E.cur])adv()});
+  v.addEventListener('ended',function(e){if(e.target===V[E.cur]&&!e.target._probe)adv()});
   v.addEventListener('error',function(e){if(e.target===V[E.cur]&&E.onerror)E.onerror()});host.appendChild(v);V.push(v)}
  E.load=function(k,t,play){var c=E.C[k];if(!c)return;E.k=k;var v=V[E.cur],u=url(c);
   if(!u){if(k+1<E.C.length)return E.load(k+1,0,play);return E.pause()}
   show(E.cur);apply(v,c);E.want=!!play;
   setSrc(v,u,c.i+t*(c.s||1),function(){apply(v,c);if(E.want)v.play().catch(function(){})});arm(k+1)};
- E.pos=function(){var c=E.C[E.k];if(!c)return 0;return Math.max(0,Math.min(E.T,E.S[E.k]+(V[E.cur].currentTime-c.i)/(c.s||1)))};
+ E.pos=function(){var c=E.C[E.k];if(!c)return 0;if(V[E.cur]._probe)return E._lp||0;return E._lp=Math.max(0,Math.min(E.T,E.S[E.k]+(V[E.cur].currentTime-c.i)/(c.s||1)))};
  E.seek=function(T,play){T=Math.max(0,Math.min(T,Math.max(0,E.T-.05)));var k=0;for(var j=0;j<E.C.length;j++)if(E.S[j]<=T+1e-6)k=j;E.load(k,T-E.S[k],play===undefined?E.want:play)};
- E.play=function(){if(E.pos()>=E.T-.1)return E.seek(0,true);E.want=true;V[E.cur].play().catch(function(){})};
+ E.play=function(){if(E.pos()>=E.T-.1)return E.seek(0,true);E.want=true;if(!V[E.cur]._probe)V[E.cur].play().catch(function(){})};
  E.pause=function(){E.want=false;V[E.cur].pause()};
  E.toggle=function(){E.want?E.pause():E.play()};
  E.setRate=function(r){E.rate=r;apply(V[E.cur],E.C[E.k])};
@@ -3285,7 +3384,7 @@ function Eng(host,parts,clips){
  E.setParts=function(p){var T=E.pos(),w=E.want;E.P=p;plan(E.C);V.forEach(function(v){v.dataset.u=''});E.seek(T,w)};
  E.destroy=function(){cancelAnimationFrame(raf);V.forEach(function(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}v.remove()})};
  (function loop(){raf=requestAnimationFrame(loop);var c=E.C[E.k],v=V[E.cur];if(!c)return;
-  if(E.want&&c.o!=null&&v.currentTime>=c.o-.04)adv();
+  if(E.want&&!v._probe&&c.o!=null&&v.currentTime>=c.o-.04)adv();
   var now=performance.now();if(E.ontime&&now-lt>100){lt=now;E.ontime(E.pos())}})();
  plan(clips);return E}
 
@@ -3601,16 +3700,7 @@ html.wb-flash #nav .si[onclick*="'wb'"]{animation:wbGlow 2.4s linear infinite,wb
 <script id="wb-lock-js">
 (function(){
 /* قفل أرشيف المحاضرات — لتغيير الرقم السري عدّل PW، ولإلغاء القفل احذف هذا الـ script */
-var WB=window.WB,PW='123',ok=false;
-if(WB&&!WB.lockInit){WB.lockInit=1;var orig=WB.show;
-function ask(cb){var o=document.createElement('div');o.className='wb-modal';
- o.innerHTML='<div class="wb-m" style="max-width:360px"><h3>🔒 أرشيف المحاضرات</h3><p class="sub" style="margin:0 0 6px">اكتب الرقم السري للدخول</p><input type="password" id="wbPw" inputmode="numeric" autocomplete="off" style="width:100%;margin:8px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;text-align:center;letter-spacing:6px"><p id="wbPwE" style="color:var(--bad);margin:0 0 8px;min-height:1.4em;font-weight:700"></p><div class="row"><button class="pri" id="wbPwOk">دخول</button><button id="wbPwNo">إلغاء</button></div></div>';
- document.body.appendChild(o);var i=o.querySelector('#wbPw');i.focus();
- function close(){o.remove()}
- function chk(){if(i.value.trim()===PW){close();cb(true)}else{o.querySelector('#wbPwE').textContent='الرقم السري غير صحيح ❌';i.value='';i.focus()}}
- o.querySelector('#wbPwOk').onclick=chk;o.querySelector('#wbPwNo').onclick=function(){close();cb(false)};
- i.onkeydown=function(e){if(e.key==='Enter')chk();else if(e.key==='Escape'){close();cb(false)}}}
-WB.show=function(t){if(t==='arc'&&!ok){ask(function(g){if(g){ok=true;orig.call(WB,'arc')}else{WB.tab='board';orig.call(WB,'board')}});return}return orig.call(WB,t)}}
+/* قفل الأرشيف اتشال: الأرشيف مفتوح من غير رقم سري */
 /* فلاش لافت على زرار السبورة التفاعلية عند دخول الطالب */
 var h=document.documentElement,n=0;
 function fl(){h.classList.add('wb-flash');setTimeout(function(){h.classList.remove('wb-flash')},4600)}
@@ -7551,9 +7641,13 @@ if(typeof ov==='function')window.wbView=function(){
  h=h.replace('<div class="wb">','<div class="wb fx-stu">').replace('</div><div id="wbBoardPane">','<button id="fxTabBs" onclick="FXE.tab()">📝 بابل شيت</button></div><div id="wbBoardPane">')
   .replace(/<\/div>$/,'<div id="fxBsPane" hidden></div><div id="fxLock"><div style="font-size:2.4rem">🔒</div><p>أرشيف المحاضرات مقفول — اكتب الرقم السري عشان تفتحه.</p><button onclick="WB.show(\'arc\')">🔑 فتح الأرشيف</button></div></div>');
  setTimeout(function(){sync();watch()},30);return h};
+function isGuest(){return document.documentElement.classList.contains('tier-review')}
+function lockBs(){var s=P();if(!s)return;WB.tab='bs';var b=$('#wbBoardPane'),a=$('#wbArcPane');if(b)b.hidden=true;if(a)a.hidden=true;s.hidden=false;setOn('bs');
+ s.innerHTML='<div class="fx-lockbs" style="text-align:center;padding:34px 14px;color:var(--ink)"><div style="font-size:2.6rem">🔒</div><h3 style="margin:6px 0">نماذج البابل شيت للمشتركين فقط</h3><p style="margin:0 0 14px;opacity:.85;line-height:1.8">النماذج الخاصة بالبابل شيت متاحة فقط لمشتركي المنصة. ولو حابب تشترك اضغط زر اشتراك.</p><button onclick="MODOGATE.open(\'r\')" style="border:0;border-radius:12px;padding:11px 26px;background:linear-gradient(90deg,#2f8cf0,#4fd1b0);color:#fff;font:800 1rem Cairo,sans-serif;cursor:pointer;margin:4px">💎 اشتراك — 100 جنيه</button><button onclick="MODOGATE.open(\'l\')" style="border:1px solid var(--line);border-radius:12px;padding:11px 22px;background:transparent;color:inherit;font:700 .95rem Cairo,sans-serif;cursor:pointer;margin:4px">🔑 عندي كود</button></div>'}
+window.addEventListener('modo-auth',function(){try{var p=P();if(!isGuest()&&WB.tab==='bs'&&p&&!p.hidden&&p.querySelector('.fx-lockbs'))WB.show('bs')}catch(e){}});
 var inner=WB.show;
 WB.show=function(t){
- if(t==='bs'){WB.tab='bs';var s=P();if(!s)return;var b=$('#wbBoardPane'),a=$('#wbArcPane');if(b)b.hidden=true;if(a)a.hidden=true;s.hidden=false;setOn('bs');draw();return}
+ if(t==='bs'){if(isGuest()){lockBs();return}WB.tab='bs';var s=P();if(!s)return;var b=$('#wbBoardPane'),a=$('#wbArcPane');if(b)b.hidden=true;if(a)a.hidden=true;s.hidden=false;setOn('bs');draw();return}
  var s2=P();if(s2)s2.hidden=true;
  if(t==='board'&&!isAdmin())t='arc';
  inner.call(WB,t);setOn(t);sync()};
@@ -7570,7 +7664,7 @@ function pollLand(){clearInterval(lt);lt=setInterval(function(){if(tryLand())cle
 pollLand();
 window.addEventListener('modo-auth',function(){try{if(!window.auth||!auth())landed=false}catch(e){}pollLand()});
 
-window.FXE={start:start,ask:ask,exit:exitEx,feed:feed,skip:skip,home:function(){S.scr='home';draw()},
+window.FXE={start:function(m){if(isGuest()){lockBs();return}return start(m)},ask:ask,exit:exitEx,feed:feed,skip:skip,home:function(){S.scr='home';draw()},
  tab:function(){WB.show('bs')},
  seg:function(v){S.seg=v;var sp=$('#fxSplit');if(sp)sp.setAttribute('data-seg',v);var a=$('#fxSq'),b=$('#fxSs');if(a)a.classList.toggle('on',v==='q');if(b)b.classList.toggle('on',v==='s')},
  tool:function(t){S.tool=t;var sh=$('#fxSheet');if(sh)sh.classList.toggle('corr',t==='corr');var a=$('#fxTp'),b=$('#fxTc');if(a)a.classList.toggle('on',t==='pen');if(b)b.classList.toggle('on',t==='corr')},
@@ -7590,29 +7684,6 @@ window.FXE={start:start,ask:ask,exit:exitEx,feed:feed,skip:skip,home:function(){
   var o=r1.apply(this,arguments);
   try{if(guest()){var c=document.getElementById('chips');if(c)c.innerHTML=''}}catch(e){}
   return o};
-})();
-</script>
-<script id="wb-platform-lock">
-/* قفل السبورة التفاعلية لمشتركي المنصة (مؤقتًا) — لتغيير الباسورد عدّل PW، ولإلغاء القفل احذف هذا الـ script */
-(function(){
-var PW='123',unlocked=false,asking=false,h=document.documentElement;
-function guest(){return h.classList.contains('tier-review')}
-function need(){return !unlocked&&!guest()}
-function ask(cb){if(asking)return;asking=true;var o=document.createElement('div');o.setAttribute('dir','rtl');o.style.cssText='position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,40,.78);backdrop-filter:blur(6px)';
-o.innerHTML='<div style="max-width:360px;width:100%;background:var(--card,#fff);color:var(--ink,#1b2f55);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:0 20px 60px #0006"><div style="font-size:2.6rem">🔒</div><h3 style="margin:6px 0">السبورة التفاعلية</h3><p style="margin:0 0 6px;opacity:.8">اكتب الرقم السري للدخول</p><input type="password" id="wpPw" inputmode="numeric" autocomplete="off" style="width:100%;margin:8px 0;border:1px solid #9fc3f0;background:var(--bg,#f4f8ff);color:inherit;border-radius:10px;padding:10px 12px;font:inherit;text-align:center;letter-spacing:6px;box-sizing:border-box"><p id="wpE" style="color:#d33;margin:0 0 8px;min-height:1.4em;font-weight:700"></p><div style="display:flex;gap:8px;justify-content:center"><button id="wpOk" style="border:0;border-radius:12px;padding:10px 24px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#2f8cf0,#4fd1b0);color:#fff">دخول</button><button id="wpNo" style="border:1px solid #9fc3f0;border-radius:12px;padding:10px 20px;font:inherit;cursor:pointer;background:transparent;color:inherit">إلغاء</button></div></div>';
-document.body.appendChild(o);var i=o.querySelector('#wpPw');i.focus();
-function close(g){asking=false;o.remove();cb(g)}
-function chk(){if(i.value.trim()===PW){unlocked=true;close(true)}else{o.querySelector('#wpE').textContent='الرقم السري غير صحيح ❌';i.value='';i.focus()}}
-o.querySelector('#wpOk').onclick=chk;o.querySelector('#wpNo').onclick=function(){close(false)};
-i.onkeydown=function(e){if(e.key==='Enter')chk();else if(e.key==='Escape')close(false)}}
-var g0=window.go;
-if(typeof g0==='function')window.go=function(v){
- if(v==='wb'&&need()){var a=arguments,t=this;ask(function(ok){if(ok)g0.apply(t,a)});return}
- return g0.apply(this,arguments)};
-var r0=window.render;
-if(typeof r0==='function')window.render=function(){
- try{if(typeof st!=='undefined'&&st.v==='wb'&&need()){st.v='home';ask(function(ok){if(ok){try{go('wb')}catch(e){}}})}}catch(e){}
- return r0.apply(this,arguments)};
 })();
 </script>
 </body></html>
