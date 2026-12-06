@@ -543,7 +543,7 @@ html{overflow-x:hidden}body{overflow-x:clip}/* sidebar: full-height, always pinn
 
 <div id="spl" class="boot" role="dialog" aria-label="MODO AI"><div class="s2" id="s2"><div class="bsm" dir="rtl"><svg viewBox="0 0 150 28" aria-hidden="true" fill="none" stroke="#d9a21b" stroke-linecap="round"><path d="M148 14H70" stroke-width="2"/><path d="M70 14c-10 0-12-9-22-9s-10 9-4 9 6-7 0-7" stroke-width="2"/><path d="M44 14c-8 8-18 10-26 4" stroke-width="2"/><circle cx="8" cy="14" r="3.5" fill="#d9a21b" stroke="none"/><path d="M100 14l6-5 6 5-6 5z" fill="#d9a21b" stroke="none"/></svg><span>بسم الله الرحمن الرحيم</span><svg class="rt" viewBox="0 0 150 28" aria-hidden="true" fill="none" stroke="#d9a21b" stroke-linecap="round"><path d="M148 14H70" stroke-width="2"/><path d="M70 14c-10 0-12-9-22-9s-10 9-4 9 6-7 0-7" stroke-width="2"/><path d="M44 14c-8 8-18 10-26 4" stroke-width="2"/><circle cx="8" cy="14" r="3.5" fill="#d9a21b" stroke="none"/><path d="M100 14l6-5 6 5-6 5z" fill="#d9a21b" stroke="none"/></svg></div><div class="bsl"></div><div class="mx-vs">﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾<small>سورة طه – الآية 114</small></div>
 <div class="mx-pl"><div class="xp xd"><span class="xt">اشتراك واحد 💎</span><h3>منصة تمريض الأطفال كاملة</h3><ul><li><b>الدرس التفاعلي:</b> شرح كل إجراء خطوة بخطوة</li><li><b>الشرح التفصيلي:</b> كل درس بالتفصيل مع تظليل المهم للمذاكرة</li><li><b>الشرح الصوتي (الناريشن):</b> مشهد متحرك بصوت يشرح كل خطوة</li><li><b>الكاردس (البطاقات):</b> مراجعة سريعة بالفلاش كاردز</li><li><b>الإنفوجراف:</b> ملخصات بصرية سريعة</li><li><b>اختبار الفصل</b> + شهادة تقدير PDF</li><li><b>الألعاب التعليمية:</b> ذاكر وإنت بتلعب</li><li><b>الحاسبات:</b> حاسبات الأطفال</li><li><b>الاختصارات الطبية</b> + اختبار شامل</li><li><b>إنجازاتك</b> وإحصائياتك</li></ul><div class="xs">＋ الأدوات التفاعلية المتقدمة</div><ul><li class="xe"><b>المساعد الذكي</b> — اسأل في أي نقطة</li><li class="xe"><b>مختبر المهارات (Lab) + الواقع الافتراضي VR</b> — تدرّب واكسب نقاط</li><li class="xe"><b>محاكاة 3D</b> — ممرضة ومريض وغرفة مستشفى لكل درس</li><li class="xe"><b>حل الشيتات</b> — شيت جاهز بخطتك</li><li class="xe"><b>بنك الأسئلة</b> — تدريب موسّع</li></ul><div class="xr"><strong>100 جنيه فقط</strong><small>اشتراك واحد • مرة واحدة • كل المنصة مفتوحة</small></div></div></div>
-<div class="acts"><button class="spb" id="ssb">اشترك — 100 جنيه</button><button class="skip" id="shv">عندي كود</button><button class="spb sgv" id="sgv">🎓 الدخول كزائر لحضور المراجعة النهائية</button></div></div></div>
+<div class="acts"><button class="spb" id="ssb">اشترك — 100 جنيه</button><button class="skip" id="shv">عندي كود</button></div></div></div>
 
 <style>
 #mg{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-start;justify-content:center;padding:16px;overflow:auto;-webkit-overflow-scrolling:touch;direction:rtl;font-family:Cairo,system-ui,sans-serif;background:radial-gradient(circle at 12% 8%,#2b8cff55,transparent 45%),radial-gradient(circle at 92% 92%,#19c6c655,transparent 42%),linear-gradient(135deg,#061634,#0d3b8f)}
@@ -585,11 +585,13 @@ window.MODO_RPC=async function(d){try{const r=await fetch(MODO_SB.url+'/rest/v1/
 const E={nocode:'الكود غير صحيح',name:'الاسم لا يطابق الاسم المسجّل مع هذا الكود',phone:'آخر 4 أرقام من الموبايل غير صحيحة',bound:'🔒 الكود ده مربوط بجهاز آخر. لو غيّرت جهازك كلّم الدكتورة لإعادة الضبط',notreg:'سجّل بياناتك الأول من تبويب «تسجيل جديد»',inactive:'الحساب موقوف، كلّم الدكتورة',session:'تم الدخول بحسابك من جهاز آخر، سجّل دخول من جديد',server:'حصل خطأ في الخادم، حاول تاني',net:'تعذّر الاتصال، اتأكد من الإنترنت',nosrv:'الخادم لسه مش متوصّل (ضع رابط Apps Script في الملف)',dup:'الرقم ده مسجّل قبل كده. لو الدكتورة بعتتلك الكود ادخل من تبويب «دخول»، ولو لسه استنى الكود',badname:'اكتب اسمك الكامل',badphone:'اكتب رقم موبايل صحيح'};
 const $=s=>document.querySelector(s),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 let dev=ls('modop_dev');if(!dev){dev=crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now();ls('modop_dev',dev)}
-let A=null,iv,mode=ls('modop_guest')?'g':(ls('modop_reg')||ls('modop_req'))?'l':'r';try{A=JSON.parse(ls('modop_auth')||'null')}catch(e){}
+let A=null,iv,mode=(ls('modop_reg')||ls('modop_req'))?'l':'r';try{A=JSON.parse(ls('modop_auth')||'null')}catch(e){}
+/* الدخول كزائر اتلغى: أي جلسة زائر قديمة على الجهاز بتتمسح والدخول بالاشتراك/الكود بس */
+if(ls('modop_guest')||(A&&A.tier==='review')){ls('modop_guest',null);ls('modop_auth',null);ls('modop_ok',null);A=null}
 const call=(a,d)=>MODO_RPC(Object.assign({a,dev},d));
 const show=()=>{$('#mg').style.display='flex';document.body.style.overflow='hidden'},hide=()=>{$('#mg').style.display='none';document.body.style.overflow=''};
 function wm(t){const x=t.replace(/[&<>"]/g,''),s=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><text x="150" y="95" text-anchor="middle" transform="rotate(-25 150 95)" font-family="sans-serif" font-size="15" font-weight="700" fill="rgba(110,125,150,.17)">${x}</text></svg>`;$('#mgw').style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(s)}")`}
-function form(m){mode=m;const g=m==='g',r=m==='r'||g;$('#mgb').innerHTML=`<div class="mgp">${g?'<div class="gl"><div class="gl1">💙 أهلاً بيك يا بطل/ة التمريض</div><p>إحنا مؤمنين بيك، ومهتمين بكل خطوة بتخطيها في رحلتك. التمريض رسالة عظيمة، وإنت بتتعلم النهارده عشان تبقى أمان ودفا لمريض صغير محتاجك بكرة.</p><p>إحنا مش بنسيبك لوحدك؛ بنسعى بكل حب نوفرلك طريق سهل وواضح للفهم والاستيعاب، بشرح بسيط وأسئلة وتدريب ومراجعة تخلّي المعلومة تثبت.</p><p>خدها بالراحة، ثق في نفسك، وإنت أقدر مما تتخيل. 🌷 والمراجعة النهائية هدية مجانية منّا ليك.</p><div class="gl2">اكتب اسمك ورقم موبايلك وادخل على طول — من غير دفع ومن غير كود ✨</div></div>':'🔒 المنصة بالكامل بالاشتراك: الدروس • الشرح التفصيلي • الشرح الصوتي (الناريشن) • الكاردس • الإنفوجراف • الألعاب • الكويزات والشهادات • الحاسبات • المختبر والـ VR • محاكاة 3D • الشيتات • بنك الأسئلة • المساعد الذكي<br><b>اشتراك 100 جنيه — مرة واحدة</b>'}</div><div class="mgt" style="flex-wrap:wrap"><button id="tl" class="${r?'':'on'}">دخول</button><button id="tr" class="${m==='r'?'on':''}">تسجيل جديد</button></div>
+function form(m){if(m==='g')m='r';mode=m;const g=false,r=m==='r';$('#mgb').innerHTML=`<div class="mgp">${g?'<div class="gl"><div class="gl1">💙 أهلاً بيك يا بطل/ة التمريض</div><p>إحنا مؤمنين بيك، ومهتمين بكل خطوة بتخطيها في رحلتك. التمريض رسالة عظيمة، وإنت بتتعلم النهارده عشان تبقى أمان ودفا لمريض صغير محتاجك بكرة.</p><p>إحنا مش بنسيبك لوحدك؛ بنسعى بكل حب نوفرلك طريق سهل وواضح للفهم والاستيعاب، بشرح بسيط وأسئلة وتدريب ومراجعة تخلّي المعلومة تثبت.</p><p>خدها بالراحة، ثق في نفسك، وإنت أقدر مما تتخيل. 🌷 والمراجعة النهائية هدية مجانية منّا ليك.</p><div class="gl2">اكتب اسمك ورقم موبايلك وادخل على طول — من غير دفع ومن غير كود ✨</div></div>':'🔒 المنصة بالكامل بالاشتراك: الدروس • الشرح التفصيلي • الشرح الصوتي (الناريشن) • الكاردس • الإنفوجراف • الألعاب • الكويزات والشهادات • الحاسبات • المختبر والـ VR • محاكاة 3D • الشيتات • بنك الأسئلة • المساعد الذكي<br><b>اشتراك 100 جنيه — مرة واحدة</b>'}</div><div class="mgt" style="flex-wrap:wrap"><button id="tl" class="${r?'':'on'}">دخول</button><button id="tr" class="${m==='r'?'on':''}">تسجيل جديد</button></div>
 <label>الاسم بالكامل</label><input id="mgn" autocomplete="name" placeholder="مثال: مروة أحمد علي" value="${A&&A.name||ls('modop_rname')||''}">${r?`<label>رقم الموبايل</label><input id="mgp" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" placeholder="01XXXXXXXXX" value="${g?(ls('modop_rphone')||''):''}" style="direction:ltr;text-align:center">`:`<label>الكود الشخصي</label><input id="mgc" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="MODO-XXXX-XXXX">`}
 <div class="mgm" id="mgm"></div><button class="mgb" id="mgs">${g?'ادخل المراجعة النهائية مجاناً 🎓':r?'إتمام التسجيل ✨':'دخول ▶'}</button>
 <p class="mgn">${g?'🎁 دخول مجاني بالكامل للمراجعة النهائية، بدون أي رسوم.':r?'📩 بعد التسجيل هتستنى الكود الشخصي، والدكتورة هي اللي هتبعتهولك.':'🔐 الكود ده ليك إنت بس، بيتقفل على جهازك أول ما تدخل بيه.<br>لو شاركته مع زميل مش هيقدر يفتح بيه.'}</p>`;
@@ -601,18 +603,9 @@ const nName=s=>s.replace(/[\u200b-\u200f\u202a-\u202e\u0640]/g,'').replace(/\s+/
 const nPhone=s=>{let p=AD(s).replace(/\D/g,'');if(p.indexOf('0020')===0)p='0'+p.slice(4);else if(p.length===12&&p.indexOf('20')===0)p='0'+p.slice(2);else if(p.length===10&&p[0]==='1')p='0'+p;return p};
 const nCode=s=>{const c=AD(s).toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s/g,''),m=c.replace(/[^A-Z0-9]/g,'').match(/^MODO([A-Z0-9]{4})([A-Z0-9]{4})$/);return m?'MODO-'+m[1]+'-'+m[2]:c};
 async function go(){if(busy||!$('#mgs'))return;const v=i=>($('#'+i)||{value:''}).value,name=nName(v('mgn'));
- if(mode==='g'){const phone=nPhone(v('mgp'));
-  if(name.length<3)return msg(E.badname,1);if(phone.length<10||phone.length>15)return msg(E.badphone,1);
-  const b=$('#mgs');busy=1;b.disabled=true;b.textContent='جارٍ الدخول…';
-  let r;try{const x=await fetch(MODO_SB.url+'/rest/v1/rpc/guest_enter',{method:'POST',headers:{'Content-Type':'application/json',apikey:MODO_SB.key,Authorization:'Bearer '+MODO_SB.key},body:JSON.stringify({d:{name,phone,dev}})});r=await x.json()}catch(e){r={ok:false,err:'net'}}
-  busy=0;b.disabled=false;b.textContent='ادخل المراجعة النهائية مجاناً 🎓';
-  if(!r||!r.ok)return msg(E[r&&r.err]||E.server,1);
-  A={code:r.code,tok:r.token,name:r.name,tier:'review'};window.__modoFreshLogin=1;ls('modop_auth',JSON.stringify(A));ls('modop_reg','1');ls('modop_guest','1');ls('modop_rphone',phone);ls('modop_rname',r.name);ls('modop_ok',Date.now());
-  $('#mgb').innerHTML=`<div class="mgw gl"><div style="font-size:3rem">🌷</div><b>أهلاً ${r.name.split(' ')[0]} 💙</b><p class="mgn" style="font-size:.95rem;color:#35507a">يا رب المراجعة دي تكون سبب في نجاحك وفرحتك. إحنا معاك خطوة بخطوة، وفخورين بيك وبمجهودك. يلا نبدأ! 🎓</p></div><button class="mgb" id="mgk">يلا نبدأ المراجعة النهائية 🎓</button>`;
-  $('#mgk').onclick=unlock;setTimeout(()=>{if(!authed)unlock()},9000);return}
  if(mode==='r'){const phone=nPhone(v('mgp'));
   if(name.length<3)return msg(E.badname,1);if(phone.length<10||phone.length>15)return msg(E.badphone,1);
-  const b=$('#mgs');busy=1;b.disabled=true;b.textContent='جارٍ الإرسال…';const r=await call('request',{name,phone,kind:mode==='g'?'review':null});busy=0;b.disabled=false;b.textContent='إتمام التسجيل ✨';
+  const b=$('#mgs');busy=1;b.disabled=true;b.textContent='جارٍ الإرسال…';const r=await call('request',{name,phone,kind:null});busy=0;b.disabled=false;b.textContent='إتمام التسجيل ✨';
   if(!r.ok&&r.err!=='dup')return msg(E[r.err]||E.server,1);
   ls('modop_req','1');ls('modop_rphone',phone);if(r.ok||!ls('modop_rname'))ls('modop_rname',name);
   $('#mgb').innerHTML=`<div class="mgw"><div style="font-size:3rem">✅</div><b>${r.ok?'تم استلام بياناتك':'رقمك مسجّل بالفعل'}</b><p class="mgn" style="font-size:.92rem;color:#35507a">${r.ok?(mode==='g'?'حوّل 100 جنيه فودافون كاش على 01019918246، وهيوصلك الكود بعد التأكد من التحويل.':'انتظر الكود الخاص بك، سيتم إرساله من الدكتورة.'):'لو الدكتورة بعتتلك الكود ادخل بيه، ولو لسه استنى الكود.'}<br>لما يوصلك ادخل بيه من تبويب «دخول».</p></div><button class="mgb" id="mgk">عندي الكود — دخول</button>`;$('#mgk').onclick=()=>form('l');return}
@@ -641,10 +634,9 @@ function ss0(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 const SPIN='<div class="mgw"><div class="mgsp"></div><p class="mgn">جارٍ التحقق من حسابك…</p></div>';
 function fire(){try{window.dispatchEvent(new Event('modo-auth'))}catch(e){}}
 function unlock(){authed=true;document.documentElement.classList.toggle('tier-review',!!A&&A.tier==='review');try{gTrack()}catch(e){}lockMsg='';hide();wm(A.name+' • '+A.code.slice(-4));clearInterval(iv);iv=setInterval(chk,45000);fire();const f=pend;pend=null;if(f)try{f()}catch(e){console.error(e)}}
-function open(m){const md=m||(ls('modop_guest')?'g':(A||ls('modop_reg')||ls('modop_req'))?'l':'r');form(md);show();if(lockMsg){msg(lockMsg,1);lockMsg=''}}
+function open(m){const md=(m&&m!=='g')?m:(A||ls('modop_reg')||ls('modop_req'))?'l':'r';form(md);show();if(lockMsg){msg(lockMsg,1);lockMsg=''}}
 function need(fn){if(authed){if(fn)fn();return true}pend=fn||null;if(checkP){$('#mgb').innerHTML=SPIN;show()}else open();return false}
-async function gAuto(){const n=ls('modop_rname'),p=ls('modop_rphone');if(!ls('modop_guest')||!n||!p)return false;try{const x=await fetch(MODO_SB.url+'/rest/v1/rpc/guest_enter',{method:'POST',headers:{'Content-Type':'application/json',apikey:MODO_SB.key,Authorization:'Bearer '+MODO_SB.key},body:JSON.stringify({d:{name:n,phone:p,dev,silent:'1'}})});const r=await x.json();if(r&&r.ok){A={code:r.code,tok:r.token,name:r.name,tier:'review'};ls('modop_auth',JSON.stringify(A));ls('modop_ok',Date.now());unlock();return true}}catch(e){}return false}
-function relock(m){authed=false;document.documentElement.classList.remove('tier-review');A=null;ls('modop_auth',null);clearInterval(iv);$('#mgw').style.backgroundImage='';lockMsg=m;let kicked=false;try{kicked=!!(window.MODOGATE&&MODOGATE.onLock&&MODOGATE.onLock())}catch(e){}fire();if(ls('modop_guest')){lockMsg='';gAuto().then(ok=>{if(!ok)open('g')});return}open()}
+function relock(m){authed=false;document.documentElement.classList.remove('tier-review');A=null;ls('modop_auth',null);clearInterval(iv);$('#mgw').style.backgroundImage='';lockMsg=m;let kicked=false;try{kicked=!!(window.MODOGATE&&MODOGATE.onLock&&MODOGATE.onLock())}catch(e){}fire();open()}
 async function chk(){if(!A)return false;const r=await call('check',{code:A.code,tok:A.tok});if(!A)return false;
  if(r.ok){ls('modop_ok',Date.now());return true}
  if(r.err==='net'){const ok=Date.now()-(+ls('modop_ok')||0)<864e5;if(!ok)lockMsg=E.net;return ok}
@@ -2568,7 +2560,7 @@ h1#ttl small{-webkit-text-fill-color:var(--mute);animation:ttin .7s both}
 if(location.hash==="#login-preview"){S.remove();document.documentElement.classList.remove("sp-on");return}
 document.body.style.overflow="hidden";
 const end=()=>{document.documentElement.classList.remove("sp-on");S.classList.add("out");document.body.style.overflow="";setTimeout(()=>S.remove(),700)};
-q("#ssb").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("r")};q("#shv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("l")};q("#sgv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("g")};
+q("#ssb").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("r")};q("#shv").onclick=()=>{end();window.MODOGATE&&MODOGATE.open("l")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("spl")&&!S.classList.contains("out")){end();if(window.MODOGATE&&!MODOGATE.authed())MODOGATE.open()}})})();
 </script>
 <script>
@@ -3330,8 +3322,36 @@ function arcCard(x){var pr=x.prog,pc=pr&&x.dur?Math.min(100,Math.round(pr.pos/x.
  var bd=(pr&&pr.done?'<span class="wb-bdg">✓ تمت المشاهدة</span>':'')+(CL.admin&&x.hidden?'<span class="wb-bdg w">🙈 مخفية</span>':'')+(CL.admin&&x.scheduled?'<span class="wb-bdg w">🕒 تُنشر '+new Date(x.publish_at).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'numeric',minute:'numeric'})+'</span>':'');
  var ad=CL.admin?'<div class="ac2"><button title="تغيير الاسم" onclick="WB.ren(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">✏️</button><button title="'+(x.hidden?'إظهار':'إخفاء')+'" onclick="WB.hide(\''+x.id+'\','+(x.hidden?'false':'true')+')">'+(x.hidden?'👁':'🙈')+'</button><button title="جدولة النشر" onclick="WB.sch(\''+x.id+'\','+(x.publish_at?'\''+x.publish_at+'\'':'null')+')">🕒</button><button title="تثبيت في الأول" onclick="WB.pin(\''+x.id+'\')">📌</button><button title="لفوق" onclick="WB.mv(\''+x.id+'\',-1)">⬆</button><button title="لتحت" onclick="WB.mv(\''+x.id+'\',1)">⬇</button><button title="المشاهدات" onclick="WB.st(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">📊 '+((x.stats&&x.stats.viewers)||0)+'/'+((x.stats&&x.stats.views)||0)+'</button><button title="حذف" onclick="WB.del(\''+x.id+'\')">🗑</button><button title="تعديل الفيديو (قص / إضافة)" onclick="WB.edit(\''+x.id+'\')">✂️</button><button title="إصلاح التقديم (بيعمل نسخة مصلّحة والأصل بيفضل محفوظ)" onclick="WB.fix(\''+x.id+'\')">🛠</button></div>':'';
  return'<div class="wb-card"><div class="th"'+(x.thumb?' style="background-image:url('+x.thumb+')"':'')+'><span class="du">'+fmt((x.dur||0)*1000)+'</span></div><div class="bd"><b>'+esc(x.title)+'</b><small>'+new Date(x.created_at).toLocaleString('ar-EG')+' · '+mb(x.size||0)+(x.nparts>1?' · '+x.nparts+' أجزاء':'')+'</small><div>'+bd+'</div>'+(pc&&!(pr&&pr.done)?'<div class="wb-pg"><i style="width:'+pc+'%"></i></div>':'')+'<div class="ac">'+ac+'</div>'+ad+'</div></div>'}
+/* ---- دروس المراجعة التفاعلية: بتتحط جنب محاضرتها في الأرشيف (بالاسم)، واللي مالهاش محاضرة بتروح في آخر الأرشيف ---- */
+var ILES=[
+ {t:'علاج الأكسجين',e:'Oxygen Therapy',n:'oxygen-therapy-lesson'},
+ {t:'الاستنشاق بالنيبيولايزر',e:'Inhalation Therapy by Nebulization',n:'nebulization-lesson'},
+ {t:'الإنعاش القلبي الرئوي',e:'Cardiopulmonary Resuscitation (CPR)',n:'cpr-lesson'},
+ {t:'قياسات النمو',e:'Growth Measurements',n:'growth-measurements-lesson'},
+ {t:'مضخة التسريب',e:'Infusion Pump',n:'infusion-pump-lesson'},
+ {t:'العلامات الحيوية',e:'Vital Signs',n:'vitals-lesson'},
+ {t:'الشفط',e:'Suctioning',n:'suctioning-lesson'},
+ {t:'التغذية بالأنبوبة',e:'Gavage Feeding',n:'gavage-lesson'},
+ {t:'الرضاعة بالببرونة',e:'Bottle Feeding',n:'bottle-feeding-lesson'},
+ {t:'العناية بالحضّانة',e:'Incubator Care',n:'incubator-lesson'},
+ {t:'العناية بالـ colostomy',e:'Colostomy Care',n:'colostomy-lesson'}
+];
+/* كل مراجعة كارت لوحده زي المحاضرة — الضغطة بتشغّل الفيديو فورًا، وفيه زرار للدرس التفاعلي */
+function ilesCard(l,i){return'<div class="wb-card wb-ilesson" onclick="WB.ilPlay('+i+')" style="cursor:pointer"><div class="th" style="background:#0b1730;position:relative;overflow:hidden"><video muted playsinline preload="metadata" src="'+l.n+'.mp4#t=0.6" style="width:100%;height:100%;object-fit:cover;pointer-events:none" onerror="this.style.display=\'none\'"></video><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;text-shadow:0 0 8px #000">▶</span></div><div class="bd"><b>'+esc(l.t)+'</b><small>'+esc(l.e)+'</small><div><span class="wb-bdg">🎬 مراجعة</span></div><div class="ac"><button title="تشغيل" onclick="event.stopPropagation();WB.ilPlay('+i+')">▶</button></div></div></div>'}
+WB.ilPlay=function(i){var l=ILES[i];if(!l)return;
+ var o=document.createElement('div');o.className='wb-modal';o.style.zIndex=99999;
+ o.innerHTML='<div class="wb-m" style="max-width:900px;width:96vw"><h3>🎬 '+esc(l.t)+' <small dir="ltr" style="opacity:.7">· '+esc(l.e)+'</small></h3><div class="wb-pl"><video id="ilV" controls autoplay playsinline controlslist="nodownload" src="'+l.n+'.mp4"></video></div><p id="ilE" style="color:var(--bad);font-weight:700;min-height:1.4em;margin:6px 0 0"></p><div class="row" style="margin-top:8px"><a class="pri" href="'+l.n+'.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px">▶ افتح الدرس التفاعلي (فاهمين؟ والأسئلة)</a><button id="ilX">إغلاق</button></div></div>';
+ document.body.appendChild(o);var v=o.querySelector('#ilV');
+ function done(){try{v.pause()}catch(e){}o.remove();document.removeEventListener('keydown',kd)}
+ function kd(e){if(e.key==='Escape')done()}
+ document.addEventListener('keydown',kd);
+ o.querySelector('#ilX').onclick=done;o.addEventListener('click',function(e){if(e.target===o)done()});
+ v.onerror=function(){o.querySelector('#ilE').textContent='الفيديو مش متاح حاليًا — افتح الدرس التفاعلي من الزرار تحت.'};
+ var p=v.play();if(p&&p.catch)p.catch(function(){})};
 function drawArc(){var g=q('#wbGrid');if(!g)return;var f=CL.flt,L=CL.list.filter(function(x){return!f||String(x.title).toLowerCase().indexOf(f)>=0});
- g.innerHTML=CL.list.length?(L.length?'<div class="wb-arc">'+L.map(arcCard).join('')+'</div>':'<p class="sub">مفيش محاضرة بالاسم ده.</p>'):'<p class="sub">لسه مفيش محاضرات في الأرشيف.</p>'}
+ var IL=[];ILES.forEach(function(l,i){if(!f||(l.t+' '+l.e).toLowerCase().indexOf(f)>=0)IL.push(ilesCard(l,i))});
+ var all=IL.concat(L.map(arcCard));
+ g.innerHTML=all.length?'<div class="wb-arc">'+all.join('')+'</div>':'<p class="sub">مفيش محاضرة بالاسم ده.</p>'}
 function arcRender(){
  var box=q('#wbArc');if(!box)return;
  Promise.all([clFn({a:'list'}),idbAll().catch(function(){return[]})]).then(function(rs){var r=rs[0],loc=rs[1]||[];
@@ -7709,40 +7729,5 @@ window.FXE={start:function(m){if(isGuest()){lockBs();return}return start(m)},ask
 })();
 </script>
 
-<script id="modo-lessons-arc">
-(function(){
-  var L=[
-    {t:'\u0639\u0644\u0627\u062c \u0627\u0644\u0623\u0643\u0633\u062c\u064a\u0646',e:'Oxygen Therapy',u:'oxygen-therapy-lesson.html'},
-    {t:'\u0627\u0644\u0627\u0633\u062a\u0646\u0634\u0627\u0642 \u0628\u0627\u0644\u0646\u064a\u0628\u064a\u0648\u0644\u0627\u064a\u0632\u0631',e:'Inhalation Therapy by Nebulization',u:'nebulization-lesson.html'},
-    {t:'\u0627\u0644\u0625\u0646\u0639\u0627\u0634 \u0627\u0644\u0642\u0644\u0628\u064a \u0627\u0644\u0631\u0626\u0648\u064a',e:'Cardiopulmonary Resuscitation (CPR)',u:'cpr-lesson.html'},
-    {t:'مضخة التسريب',e:'Infusion Pump',u:'infusion-pump-lesson.html'},
-    {t:'قياسات النمو',e:'Growth Measurements',u:'growth-measurements-lesson.html'},
-    {t:'العلامات الحيوية',e:'Vital Signs',u:'vitals-lesson.html'},
-    {t:'الشفط',e:'Suctioning',u:'suctioning-lesson.html'},
-    {t:'التغذية بالأنبوبة',e:'Gavage Feeding',u:'gavage-lesson.html'},
-    {t:'الرضاعة بالببرونة',e:'Bottle Feeding',u:'bottle-feeding-lesson.html'},
-    {t:'العناية بالحضّانة',e:'Incubator Care',u:'incubator-lesson.html'},
-    {t:'العناية بالـ colostomy',e:'Colostomy Care',u:'colostomy-lesson.html'}
-  ];
-  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function build(){
-    var d=document.createElement('div');d.id='mtmLessons';
-    d.innerHTML='<h4 style="margin:14px 0 8px">\ud83c\udfac \u062f\u0631\u0648\u0633 \u062a\u0641\u0627\u0639\u0644\u064a\u0629</h4>'+
-      '<div class="wb-arc">'+L.map(function(x){
-        return '<a class="wb-card" href="'+x.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
-          '<div class="th" style="background:linear-gradient(135deg,#0b1730,#12233f);display:flex;align-items:center;justify-content:center">'+
-          '<span style="font-size:26px;color:#38bdf8">\u25b6</span></div>'+
-          '<div class="bd"><b>'+esc(x.t)+'</b><small>'+esc(x.e)+'</small></div></a>'}).join('')+'</div>';
-    return d;
-  }
-  function inject(){
-    var g=document.getElementById('wbArc');
-    if(!g||document.getElementById('mtmLessons'))return;
-    var b=build();
-    g.insertBefore(b,g.firstChild);
-  }
-  var t=setInterval(inject,700);
-  document.addEventListener('click',function(){setTimeout(inject,300)},true);
-})();
-</script>
+
 </body></html>
