@@ -6977,6 +6977,12 @@ function psqNext(){const b=st.psq;b.ans=0;b.i++;if(b.i>=b.list.length){b.run=0;b
 .exm-r i.on{background:#0d2247;border-color:#0d2247;color:#fff}
 @media(max-width:760px){.exm-split{grid-template-columns:1fr}.exm-bs{position:static;max-height:none}.exm-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="modo-oxy-css">
+.mtm-oxy{margin:14px 0 6px;padding:14px;border-radius:16px;background:#0b1730;border:1px solid #22375c}
+.mtm-oxybtn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:15px;color:#061226;background:linear-gradient(180deg,#5ec2ff,#38bdf8);padding:14px 16px;border-radius:12px;box-shadow:0 8px 20px rgba(56,189,248,.22)}
+.mtm-oxybtn:active{transform:scale(.99)}
+.mtm-oxy small{display:block;margin-top:9px;font-size:12.5px;line-height:1.7;color:#9db2d3;text-align:center}
+</style>
 <script id="modo-midterm-upgrade">
 (function(){
  'use strict';
@@ -6989,6 +6995,20 @@ function psqNext(){const b=st.psq;b.ans=0;b.i++;if(b.i>=b.list.length){b.run=0;b
  const theory=[
   {id:'growth',icon:'🌱',title:'Growth & Development',desc:'المحاضرة الأولى: الفرق بين النمو والتطور، مراحل العمر، الاتجاهات، العوامل المؤثرة، والنظريات (Freud · Piaget · Erikson).'},
   {id:'newborn',icon:'👶',title:'Characteristics of Normal Newborn',desc:'المحاضرة الثانية: APGAR، الرعاية الفورية، الفحص الجسدي، الفرق بين Caput وCephalhematoma، وال Reflexes.'}
+,
+  {id:'oxy',icon:'🫁',title:'Oxygen Therapy',desc:'المحاضرة الثالثة: العلاج بالأكسجين — تعريف الأكسجين وعلاجه، الدواعي والأهداف، أنواع التدفق، أجهزة التوصيل، خطوات الإجراء، تقييم الاستجابة، والمضاعفات.'}
+,
+  {id:'neb',icon:'💨',title:'Inhalation Therapy by Nebulization',desc:'المحاضرة الرابعة: الاستنشاق بالنيبيولايزر — التعريف والدواعي والأهداف، التقييم قبل الجلسة، الأدوات والقطعة حسب السن، خطوات الجلسة، ما بعد الجلسة، الآثار الجانبية، والموانع.'}
+,
+  {id:'cpr',icon:'❤️',title:'Cardiopulmonary Resuscitation (CPR)',desc:'المحاضرة الخامسة: الإنعاش القلبي الرئوي — التعريف والهدف، فحص الاستجابة، النبض حسب السن، ضغط الصدر للطفل والرضيع، مجرى الهوا ونفس الإنقاذ، والمضاعفات.'},
+  {id:'inf',icon:'💉',title:'Infusion Pump',desc:'المحاضرة السابعة: مضخة التسريب — التعريف والأنواع، تجهيز الجهاز، ضبط معدل التنقيط، الإنذارات وانسداد الخط.'},
+  {id:'gmeas',icon:'📏',title:'Growth Measurements',desc:'المحاضرة السادسة: قياسات النمو — الوزن، والطول والقوام، ومحيط الراس والصدر ومنتصف الدراع، والـ growth chart، والقيم الطبيعية عند الولادة.'},
+  {id:'vitals',icon:'🌡️',title:'Vital Signs',desc:'العلامات الحيوية — الحرارة والنبض والتنفس وضغط الدم وتشبع الأكسجين، وطرق القياس والقيم الطبيعية حسب السن.'},
+  {id:'suction',icon:'🫁',title:'Suctioning',desc:'الشفط — الأدوات، مقاس القسطرة والضغط، التحضير، خطوات الشفط، المضاعفات والموانع.'},
+  {id:'gavage',icon:'🍼',title:'Gavage Feeding',desc:'التغذية بالأنبوبة (gavage) — الاستخدامات، اختيار الأنبوبة، الإدخال، التأكد من المكان، التغذية بالجاذبية، المضاعفات.'},
+  {id:'bottle',icon:'🍼',title:'Bottle Feeding',desc:'الرضاعة بالببرونة (bottle feeding) — الأنواع، أنواع الحلمات، التعقيم، تحضير الرضعة، الرضاعة والتخزين والمضاعفات.'},
+  {id:'incub',icon:'🧸',title:'Incubator Care',desc:'العناية بالحضّانة (incubator) — الأغراض والأنواع، الحرارة والرطوبة، الأجزاء، التنضيف والتطهير.'},
+  {id:'colo',icon:'🩺',title:'Colostomy Care',desc:'العناية بالـ colostomy — الاستخدامات، الـ stoma السليمة، تفريغ وتغيير الكيس، التسجيل والمضاعفات.'}
  ];
 
  let EN=false;try{EN=localStorage.getItem('mtm_en')==='1'}catch(e){}
@@ -7033,10 +7053,12 @@ function psqNext(){const b=st.psq;b.ans=0;b.i++;if(b.i>=b.list.length){b.run=0;b
   const au=lvl=>{const r=[];LES.forEach(L=>((AD[lvl]||{})[L]||[]).forEach((t,i)=>{const p=t.split('|'),opts=shuf([p[1],p[2],p[3],p[4]],'au'+lvl+L+i);r.push({id:'xa'+lvl+'_'+L+'_'+i,q:CH[L].en+' \u2014 '+p[0],o:opts,a:opts.indexOf(p[1]),lv:lvl==='e'?0:lvl==='m'?1:2,les:L,why:'Answer: '+p[1]})}));return r};
   PQE=mkModels([facts.concat(au('e')),qs.concat(au('m')),au('h'),[]]);return PQE}
  let TDE=null;function thDataEn(){if(!TDE){try{TDE=JSON.parse(document.getElementById('modo-theory-data-en').textContent)}catch(e){TDE={}}}return TDE}let TD=null;function thData(){if(!TD){try{TD=JSON.parse(document.getElementById('modo-theory-data').textContent)}catch(e){TD={}}}return TD}
- const VIDS={growth:'growth-and-development.mp4.mp4',newborn:'normal-newborn.mp4.mp4'};
+ const VIDS={growth:'growth-and-development.mp4.mp4',newborn:'normal-newborn.mp4.mp4',oxy:'oxygen-therapy-lesson.mp4',neb:'nebulization-lesson.mp4',cpr:'cpr-lesson.mp4',inf:'infusion-pump-lesson.mp4',gmeas:'growth-measurements-lesson.mp4',vitals:'vitals-lesson.mp4',suction:'suctioning-lesson.mp4',gavage:'gavage-lesson.mp4',bottle:'bottle-feeding-lesson.mp4',incub:'incubator-lesson.mp4',colo:'colostomy-lesson.mp4'};
  function vidBlock(id){const u=VIDS[id];if(!u)return '';return `<div class="mtm-vid"><h4>${T_('🎬 فيديو مراجعة الدرس','🎬 Lecture revision video')}</h4><video controls playsinline preload="metadata" controlslist="nodownload" src="${u}"></video><small>${T_('شرح موشن بالصوت — شاهده قبل ما تذاكر النقاط المكتوبة.','Motion explainer with Arabic narration — watch it before studying the written points.')}</small></div>`}
+ const IACT={oxy:'oxygen-therapy-lesson.html',neb:'nebulization-lesson.html',cpr:'cpr-lesson.html',inf:'infusion-pump-lesson.html',gmeas:'growth-measurements-lesson.html',vitals:'vitals-lesson.html',suction:'suctioning-lesson.html',gavage:'gavage-lesson.html',bottle:'bottle-feeding-lesson.html',incub:'incubator-lesson.html',colo:'colostomy-lesson.html'};
+ function intBlock(id){const u=IACT[id];if(!u)return '';return `<div class="mtm-oxy"><a class="mtm-oxybtn" href="${u}" target="_blank" rel="noopener">${T_('▶ افتح الدرس التفاعلي (فاهمين؟ والأسئلة)','▶ Open the interactive lesson (check-ins & quiz)')}</a></div>`}
  function pauseVids(){content.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(e){}})}
- function theoryHTML(id){const it=theory.find(x=>x.id===id)||theory[0];return `<div class="mtm-detail"><button class="mtm-back" data-back>${T_('← رجوع للمحاضرات','← Back to lectures')}</button></div><div class="thr${EN?' enl':''}"><div class="thr-hd"><b>${it.icon} ${esc(it.title)}</b>${EN?'':'<small>'+esc(it.desc)+'</small>'}</div>${vidBlock(it.id)}${EN?(thDataEn()[it.id]||''):(thData()[it.id]||'<p>المحتوى غير متاح حاليًا.</p>')}</div>`}
+ function theoryHTML(id){const it=theory.find(x=>x.id===id)||theory[0];return `<div class="mtm-detail"><button class="mtm-back" data-back>${T_('← رجوع للمحاضرات','← Back to lectures')}</button></div><div class="thr${EN?' enl':''}"><div class="thr-hd"><b>${it.icon} ${esc(it.title)}</b>${EN?'':'<small>'+esc(it.desc)+'</small>'}</div>${vidBlock(it.id)}${intBlock(it.id)}${EN?(thDataEn()[it.id]||''):(thData()[it.id]||((it.id==='oxy'||it.id==='neb'||it.id==='cpr'||it.id==='inf'||it.id==='gmeas'||it.id==='vitals'||it.id==='suction'||it.id==='gavage'||it.id==='bottle'||it.id==='incub'||it.id==='colo')?'':'<p>المحتوى غير متاح حاليًا.</p>'))}</div>`}
 
  let tab='practical',selected=null,mode='main',hw=null,tsel=null;
  const HWMAP={0:'l1',1:'l2',2:'l3',5:'l4'},HWT={l1:'📏 1 · النمو والعلامات الحيوية',l2:'🫁 2 · الأكسجين',l3:'💨 3 · النيبيولايزر',l4:'🧪 4 · الشفط'};
@@ -7684,6 +7706,43 @@ window.FXE={start:function(m){if(isGuest()){lockBs();return}return start(m)},ask
   var o=r1.apply(this,arguments);
   try{if(guest()){var c=document.getElementById('chips');if(c)c.innerHTML=''}}catch(e){}
   return o};
+})();
+</script>
+
+<script id="modo-lessons-arc">
+(function(){
+  var L=[
+    {t:'\u0639\u0644\u0627\u062c \u0627\u0644\u0623\u0643\u0633\u062c\u064a\u0646',e:'Oxygen Therapy',u:'oxygen-therapy-lesson.html'},
+    {t:'\u0627\u0644\u0627\u0633\u062a\u0646\u0634\u0627\u0642 \u0628\u0627\u0644\u0646\u064a\u0628\u064a\u0648\u0644\u0627\u064a\u0632\u0631',e:'Inhalation Therapy by Nebulization',u:'nebulization-lesson.html'},
+    {t:'\u0627\u0644\u0625\u0646\u0639\u0627\u0634 \u0627\u0644\u0642\u0644\u0628\u064a \u0627\u0644\u0631\u0626\u0648\u064a',e:'Cardiopulmonary Resuscitation (CPR)',u:'cpr-lesson.html'},
+    {t:'مضخة التسريب',e:'Infusion Pump',u:'infusion-pump-lesson.html'},
+    {t:'قياسات النمو',e:'Growth Measurements',u:'growth-measurements-lesson.html'},
+    {t:'العلامات الحيوية',e:'Vital Signs',u:'vitals-lesson.html'},
+    {t:'الشفط',e:'Suctioning',u:'suctioning-lesson.html'},
+    {t:'التغذية بالأنبوبة',e:'Gavage Feeding',u:'gavage-lesson.html'},
+    {t:'الرضاعة بالببرونة',e:'Bottle Feeding',u:'bottle-feeding-lesson.html'},
+    {t:'العناية بالحضّانة',e:'Incubator Care',u:'incubator-lesson.html'},
+    {t:'العناية بالـ colostomy',e:'Colostomy Care',u:'colostomy-lesson.html'}
+  ];
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function build(){
+    var d=document.createElement('div');d.id='mtmLessons';
+    d.innerHTML='<h4 style="margin:14px 0 8px">\ud83c\udfac \u062f\u0631\u0648\u0633 \u062a\u0641\u0627\u0639\u0644\u064a\u0629</h4>'+
+      '<div class="wb-arc">'+L.map(function(x){
+        return '<a class="wb-card" href="'+x.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
+          '<div class="th" style="background:linear-gradient(135deg,#0b1730,#12233f);display:flex;align-items:center;justify-content:center">'+
+          '<span style="font-size:26px;color:#38bdf8">\u25b6</span></div>'+
+          '<div class="bd"><b>'+esc(x.t)+'</b><small>'+esc(x.e)+'</small></div></a>'}).join('')+'</div>';
+    return d;
+  }
+  function inject(){
+    var g=document.getElementById('wbArc');
+    if(!g||document.getElementById('mtmLessons'))return;
+    var b=build();
+    g.insertBefore(b,g.firstChild);
+  }
+  var t=setInterval(inject,700);
+  document.addEventListener('click',function(){setTimeout(inject,300)},true);
 })();
 </script>
 </body></html>
