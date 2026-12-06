@@ -3322,36 +3322,8 @@ function arcCard(x){var pr=x.prog,pc=pr&&x.dur?Math.min(100,Math.round(pr.pos/x.
  var bd=(pr&&pr.done?'<span class="wb-bdg">✓ تمت المشاهدة</span>':'')+(CL.admin&&x.hidden?'<span class="wb-bdg w">🙈 مخفية</span>':'')+(CL.admin&&x.scheduled?'<span class="wb-bdg w">🕒 تُنشر '+new Date(x.publish_at).toLocaleString('ar-EG',{day:'numeric',month:'numeric',hour:'numeric',minute:'numeric'})+'</span>':'');
  var ad=CL.admin?'<div class="ac2"><button title="تغيير الاسم" onclick="WB.ren(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">✏️</button><button title="'+(x.hidden?'إظهار':'إخفاء')+'" onclick="WB.hide(\''+x.id+'\','+(x.hidden?'false':'true')+')">'+(x.hidden?'👁':'🙈')+'</button><button title="جدولة النشر" onclick="WB.sch(\''+x.id+'\','+(x.publish_at?'\''+x.publish_at+'\'':'null')+')">🕒</button><button title="تثبيت في الأول" onclick="WB.pin(\''+x.id+'\')">📌</button><button title="لفوق" onclick="WB.mv(\''+x.id+'\',-1)">⬆</button><button title="لتحت" onclick="WB.mv(\''+x.id+'\',1)">⬇</button><button title="المشاهدات" onclick="WB.st(\''+x.id+'\',this.dataset.t)" data-t="'+esc(x.title)+'">📊 '+((x.stats&&x.stats.viewers)||0)+'/'+((x.stats&&x.stats.views)||0)+'</button><button title="حذف" onclick="WB.del(\''+x.id+'\')">🗑</button><button title="تعديل الفيديو (قص / إضافة)" onclick="WB.edit(\''+x.id+'\')">✂️</button><button title="إصلاح التقديم (بيعمل نسخة مصلّحة والأصل بيفضل محفوظ)" onclick="WB.fix(\''+x.id+'\')">🛠</button></div>':'';
  return'<div class="wb-card"><div class="th"'+(x.thumb?' style="background-image:url('+x.thumb+')"':'')+'><span class="du">'+fmt((x.dur||0)*1000)+'</span></div><div class="bd"><b>'+esc(x.title)+'</b><small>'+new Date(x.created_at).toLocaleString('ar-EG')+' · '+mb(x.size||0)+(x.nparts>1?' · '+x.nparts+' أجزاء':'')+'</small><div>'+bd+'</div>'+(pc&&!(pr&&pr.done)?'<div class="wb-pg"><i style="width:'+pc+'%"></i></div>':'')+'<div class="ac">'+ac+'</div>'+ad+'</div></div>'}
-/* ---- دروس المراجعة التفاعلية: بتتحط جنب محاضرتها في الأرشيف (بالاسم)، واللي مالهاش محاضرة بتروح في آخر الأرشيف ---- */
-var ILES=[
- {t:'علاج الأكسجين',e:'Oxygen Therapy',n:'oxygen-therapy-lesson'},
- {t:'الاستنشاق بالنيبيولايزر',e:'Inhalation Therapy by Nebulization',n:'nebulization-lesson'},
- {t:'الإنعاش القلبي الرئوي',e:'Cardiopulmonary Resuscitation (CPR)',n:'cpr-lesson'},
- {t:'قياسات النمو',e:'Growth Measurements',n:'growth-measurements-lesson'},
- {t:'مضخة التسريب',e:'Infusion Pump',n:'infusion-pump-lesson'},
- {t:'العلامات الحيوية',e:'Vital Signs',n:'vitals-lesson'},
- {t:'الشفط',e:'Suctioning',n:'suctioning-lesson'},
- {t:'التغذية بالأنبوبة',e:'Gavage Feeding',n:'gavage-lesson'},
- {t:'الرضاعة بالببرونة',e:'Bottle Feeding',n:'bottle-feeding-lesson'},
- {t:'العناية بالحضّانة',e:'Incubator Care',n:'incubator-lesson'},
- {t:'العناية بالـ colostomy',e:'Colostomy Care',n:'colostomy-lesson'}
-];
-/* كل مراجعة كارت لوحده زي المحاضرة — الضغطة بتشغّل الفيديو فورًا، وفيه زرار للدرس التفاعلي */
-function ilesCard(l,i){return'<div class="wb-card wb-ilesson" onclick="WB.ilPlay('+i+')" style="cursor:pointer"><div class="th" style="background:#0b1730;position:relative;overflow:hidden"><video muted playsinline preload="metadata" src="'+l.n+'.mp4#t=0.6" style="width:100%;height:100%;object-fit:cover;pointer-events:none" onerror="this.style.display=\'none\'"></video><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;text-shadow:0 0 8px #000">▶</span></div><div class="bd"><b>'+esc(l.t)+'</b><small>'+esc(l.e)+'</small><div><span class="wb-bdg">🎬 مراجعة</span></div><div class="ac"><button title="تشغيل" onclick="event.stopPropagation();WB.ilPlay('+i+')">▶</button></div></div></div>'}
-WB.ilPlay=function(i){var l=ILES[i];if(!l)return;
- var o=document.createElement('div');o.className='wb-modal';o.style.zIndex=99999;
- o.innerHTML='<div class="wb-m" style="max-width:900px;width:96vw"><h3>🎬 '+esc(l.t)+' <small dir="ltr" style="opacity:.7">· '+esc(l.e)+'</small></h3><div class="wb-pl"><video id="ilV" controls autoplay playsinline controlslist="nodownload" src="'+l.n+'.mp4"></video></div><p id="ilE" style="color:var(--bad);font-weight:700;min-height:1.4em;margin:6px 0 0"></p><div class="row" style="margin-top:8px"><a class="pri" href="'+l.n+'.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;padding:8px 14px;border-radius:8px">▶ افتح الدرس التفاعلي (فاهمين؟ والأسئلة)</a><button id="ilX">إغلاق</button></div></div>';
- document.body.appendChild(o);var v=o.querySelector('#ilV');
- function done(){try{v.pause()}catch(e){}o.remove();document.removeEventListener('keydown',kd)}
- function kd(e){if(e.key==='Escape')done()}
- document.addEventListener('keydown',kd);
- o.querySelector('#ilX').onclick=done;o.addEventListener('click',function(e){if(e.target===o)done()});
- v.onerror=function(){o.querySelector('#ilE').textContent='الفيديو مش متاح حاليًا — افتح الدرس التفاعلي من الزرار تحت.'};
- var p=v.play();if(p&&p.catch)p.catch(function(){})};
 function drawArc(){var g=q('#wbGrid');if(!g)return;var f=CL.flt,L=CL.list.filter(function(x){return!f||String(x.title).toLowerCase().indexOf(f)>=0});
- var IL=[];ILES.forEach(function(l,i){if(!f||(l.t+' '+l.e).toLowerCase().indexOf(f)>=0)IL.push(ilesCard(l,i))});
- var all=IL.concat(L.map(arcCard));
- g.innerHTML=all.length?'<div class="wb-arc">'+all.join('')+'</div>':'<p class="sub">مفيش محاضرة بالاسم ده.</p>'}
+ g.innerHTML=CL.list.length?(L.length?'<div class="wb-arc">'+L.map(arcCard).join('')+'</div>':'<p class="sub">مفيش محاضرة بالاسم ده.</p>'):'<p class="sub">لسه مفيش محاضرات في الأرشيف.</p>'}
 function arcRender(){
  var box=q('#wbArc');if(!box)return;
  Promise.all([clFn({a:'list'}),idbAll().catch(function(){return[]})]).then(function(rs){var r=rs[0],loc=rs[1]||[];
@@ -7729,5 +7701,40 @@ window.FXE={start:function(m){if(isGuest()){lockBs();return}return start(m)},ask
 })();
 </script>
 
-
+<script id="modo-lessons-arc">
+(function(){
+  var L=[
+    {t:'\u0639\u0644\u0627\u062c \u0627\u0644\u0623\u0643\u0633\u062c\u064a\u0646',e:'Oxygen Therapy',u:'oxygen-therapy-lesson.html'},
+    {t:'\u0627\u0644\u0627\u0633\u062a\u0646\u0634\u0627\u0642 \u0628\u0627\u0644\u0646\u064a\u0628\u064a\u0648\u0644\u0627\u064a\u0632\u0631',e:'Inhalation Therapy by Nebulization',u:'nebulization-lesson.html'},
+    {t:'\u0627\u0644\u0625\u0646\u0639\u0627\u0634 \u0627\u0644\u0642\u0644\u0628\u064a \u0627\u0644\u0631\u0626\u0648\u064a',e:'Cardiopulmonary Resuscitation (CPR)',u:'cpr-lesson.html'},
+    {t:'مضخة التسريب',e:'Infusion Pump',u:'infusion-pump-lesson.html'},
+    {t:'قياسات النمو',e:'Growth Measurements',u:'growth-measurements-lesson.html'},
+    {t:'العلامات الحيوية',e:'Vital Signs',u:'vitals-lesson.html'},
+    {t:'الشفط',e:'Suctioning',u:'suctioning-lesson.html'},
+    {t:'التغذية بالأنبوبة',e:'Gavage Feeding',u:'gavage-lesson.html'},
+    {t:'الرضاعة بالببرونة',e:'Bottle Feeding',u:'bottle-feeding-lesson.html'},
+    {t:'العناية بالحضّانة',e:'Incubator Care',u:'incubator-lesson.html'},
+    {t:'العناية بالـ colostomy',e:'Colostomy Care',u:'colostomy-lesson.html'}
+  ];
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function build(){
+    var d=document.createElement('div');d.id='mtmLessons';
+    d.innerHTML='<h4 style="margin:14px 0 8px">\ud83c\udfac \u062f\u0631\u0648\u0633 \u062a\u0641\u0627\u0639\u0644\u064a\u0629</h4>'+
+      '<div class="wb-arc">'+L.map(function(x){
+        return '<a class="wb-card" href="'+x.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
+          '<div class="th" style="background:linear-gradient(135deg,#0b1730,#12233f);display:flex;align-items:center;justify-content:center">'+
+          '<span style="font-size:26px;color:#38bdf8">\u25b6</span></div>'+
+          '<div class="bd"><b>'+esc(x.t)+'</b><small>'+esc(x.e)+'</small></div></a>'}).join('')+'</div>';
+    return d;
+  }
+  function inject(){
+    var g=document.getElementById('wbArc');
+    if(!g||document.getElementById('mtmLessons'))return;
+    var b=build();
+    g.insertBefore(b,g.firstChild);
+  }
+  var t=setInterval(inject,700);
+  document.addEventListener('click',function(){setTimeout(inject,300)},true);
+})();
+</script>
 </body></html>
